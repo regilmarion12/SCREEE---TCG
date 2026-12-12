@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scree TCG Shop – One Piece TCG</title>
+<meta name="description" content="One Piece Card Game basic master sets, hit cards and playable cards. Order through our Facebook page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#0b2a40;--deep:#06182a;--wave:#14597a;--red:#c8352b;--gold:#f0b429;--paper:#f3e3b8;--paper2:#e9d29b;--brown:#5a3b1f;--ink:#2a1a0c;--mute:#6b5238;--bg:#e8f1f4}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lora,Georgia,serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.display,h1,h2,h3,.wanted,nav.tabs button,.btn,th{font-family:"Pirata One",Impact,serif;letter-spacing:.03em;font-weight:400}
+header{position:relative;background:radial-gradient(ellipse at 50% 0,var(--wave),var(--sea) 70%);color:#fff;padding:48px 20px 90px;text-align:center}
+header .skull{font-size:2.4rem;line-height:1}
+header h1{font-size:clamp(2.6rem,11vw,4.8rem);margin:4px 0 8px;color:var(--gold);text-shadow:3px 3px 0 var(--red)}
+header p{max-width:34em;margin:0 auto 22px;font-size:1.05rem}
+header svg{position:absolute;left:0;bottom:-1px;width:100%;height:56px;display:block}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-size:1.15rem;padding:10px 22px;border-radius:4px;border:2px solid var(--deep);box-shadow:3px 3px 0 var(--deep);cursor:pointer}
+.btn:hover{background:#a82b22}
+.btn.small{padding:6px 12px;font-size:1rem;box-shadow:2px 2px 0 var(--deep)}
+main{max-width:1000px;margin:0 auto;padding:28px 20px 44px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+nav.tabs button{font-size:1.2rem;padding:8px 18px;border:2px solid var(--brown);background:var(--paper);color:var(--brown);border-radius:4px;cursor:pointer}
+nav.tabs button[aria-pressed=true]{background:var(--sea);color:var(--gold);border-color:var(--deep)}
+h2{font-size:2.2rem;margin:0 0 4px;color:var(--sea)}
+.lead{margin:0 0 22px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.card{position:relative;background:var(--paper);border:3px solid var(--brown);outline:2px solid var(--paper2);outline-offset:-8px;border-radius:3px;padding:30px 20px 18px;display:flex;flex-direction:column;gap:6px;text-decoration:none;text-align:center;box-shadow:4px 4px 0 rgba(6,24,42,.35)}
+a.card:hover{transform:translateY(-3px) rotate(-.6deg);border-color:var(--red)}
+.wanted{display:block;font-size:1.5rem;color:var(--brown);border-bottom:2px solid var(--brown);padding-bottom:2px;margin-bottom:4px}
+.card h3{margin:0;font-size:1.9rem;color:var(--ink)}
+.meta{font-size:.88rem;color:var(--mute)}
+.price{font:700 1.15rem Lora,serif;color:var(--red)}
+.stock{font:700 .85rem Lora,serif}
+.stock.out{color:var(--mute)}
+.stock.low{color:#9a3d00}
+.card .btn{margin-top:auto}
+.back{display:inline-block;margin-bottom:14px;font:700 1rem Lora,serif;color:var(--sea)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.tools input,.tools select{font:1rem Lora,serif;padding:10px;border:2px solid var(--brown);border-radius:4px;background:var(--paper);color:var(--ink)}
+.tools input{flex:1;min-width:160px}
+.wrap{overflow-x:auto;border:3px solid var(--brown);border-radius:3px}
+table{width:100%;border-collapse:collapse;background:var(--paper);font-size:.95rem}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--paper2);white-space:nowrap}
+th{background:var(--sea);color:var(--gold);font-size:1.1rem}
+td.name{white-space:normal;font-weight:700}
+.badge{font:700 .72rem Lora,serif;padding:2px 8px;border-radius:99px;background:var(--gold);color:var(--deep)}
+.badge.p{background:#9fd3e6}
+.empty{padding:24px;background:var(--paper);border:3px dashed var(--brown);border-radius:3px}
+footer{text-align:center;padding:26px 20px;font-size:.85rem;color:var(--mute);background:var(--sea);color:#c9dbe3}
+</style>
+</head>
+<body>
+<header>
+  <div class="skull" aria-hidden="true">&#9760;</div>
+  <h1>Scree TCG Shop</h1>
+  <p>One Piece Card Game basic master sets, hit cards and playable cards. Order through our Facebook page.</p>
+  <a class="btn" id="fb-top" target="_blank" rel="noopener">Message us on Facebook</a>
+  <svg viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28 Q 75 0 150 28 T 300 28 T 450 28 T 600 28 T 750 28 T 900 28 T 1050 28 T 1200 28 V56 H0Z" fill="#e8f1f4"/></svg>
+</header>
+<main id="app"></main>
+<footer>&copy; <span id="yr"></span> Scree TCG Shop. One Piece Card Game is a trademark of its respective owners. This shop is not affiliated with them.</footer>
+
+<script src="cards.js"></script>
+<script>
+var app = document.getElementById("app");
+var tab = "sets";
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function priceText(p){return p ? esc(p) : "Ask for price"}
+function stockHtml(n){
+  if (n === null || n === undefined) return "";
+  if (n <= 0) return '<span class="stock out">Sold out</span>';
+  if (n <= 2) return '<span class="stock low">Only ' + n + ' left</span>';
+  return '<span class="stock">' + n + ' in stock</span>';
+}
+function allCards(type){
+  var out = [];
+  Object.keys(SETS).forEach(function(code){
+    SETS[code].cards.forEach(function(c){
+      if (!type || c[3] === type) out.push({set:code, id:c[0], name:c[1], rarity:c[2], type:c[3], stock:c[4], price:c[5]});
+    });
+  });
+  return out;
+}
+function orderBtn(label){return '<a class="btn small" target="_blank" rel="noopener" href="' + FACEBOOK_URL + '">' + label + '</a>'}
+
+function home(){
+  var h = '<nav class="tabs" aria-label="Shop sections">' +
+    ['sets:Basic master sets','hit:Hit cards','playable:Playable cards'].map(function(t){
+      var p = t.split(":"); return '<button data-tab="' + p[0] + '" aria-pressed="' + (tab===p[0]) + '">' + p[1] + '</button>';
+    }).join("") + '</nav>';
+  if (tab === "sets") {
+    h += '<h2>Basic master sets</h2><p class="lead">Tap a set to see every card in it.</p><div class="grid">';
+    Object.keys(SETS).forEach(function(code){
+      var s = SETS[code];
+      h += '<a class="card" href="#' + code + '"><span class="wanted">Master Set</span><h3>' + code + '</h3><span class="meta">Basic master set &middot; ' + s.cards.length + ' cards listed</span>' +
+        '<span class="price">' + priceText(s.price) + '</span>' + stockHtml(s.stock) + '</a>';
+    });
+    h += '</div>';
+  } else {
+    var list = allCards(tab);
+    var title = tab === "hit" ? "Hit cards" : "Playable cards";
+    h += '<h2>' + title + '</h2><p class="lead">Stock and price for each card. Tap Order to message us on Facebook.</p>';
+    if (!list.length) h += '<div class="empty">No ' + title.toLowerCase() + ' listed yet.</div>';
+    else {
+      h += '<div class="grid">';
+      list.forEach(function(c){
+        h += '<div class="card"><span class="wanted">' + (c.type === "hit" ? "Wanted" : "Playable") + '</span><h3>' + esc(c.name) + '</h3><span class="meta">' + c.id + ' &middot; ' + esc(c.rarity) + '</span>' +
+          '<span class="price">' + priceText(c.price) + '</span>' + stockHtml(c.stock) + orderBtn("Order") + '</div>';
+      });
+      h += '</div>';
+    }
+  }
+  app.innerHTML = h;
+  Array.prototype.forEach.call(app.querySelectorAll("[data-tab]"), function(b){
+    b.onclick = function(){ tab = b.getAttribute("data-tab"); home(); };
+  });
+}
+
+function setView(code){
+  var s = SETS[code];
+  var h = '<a class="back" href="#">&larr; Back to all sets</a><h2>' + code + ' basic master set</h2>' +
+    '<p class="lead"><span class="price">' + priceText(s.price) + '</span> &nbsp; ' + stockHtml(s.stock) + ' &nbsp; ' + orderBtn("Order this set") + '</p>' +
+    '<div class="tools"><input id="q" type="search" placeholder="Search by name or card number" aria-label="Search cards">' +
+    '<select id="f" aria-label="Filter"><option value="">All cards</option><option value="hit">Hit cards</option><option value="playable">Playable cards</option></select></div>' +
+    '<div id="list"></div>';
+  app.innerHTML = h;
+  function draw(){
+    var q = document.getElementById("q").value.toLowerCase(), f = document.getElementById("f").value;
+    var rows = s.cards.filter(function(c){
+      return (!f || c[3] === f) && (!q || (c[0] + " " + c[1]).toLowerCase().indexOf(q) > -1);
+    });
+    var box = document.getElementById("list");
+    if (!s.cards.length) { box.innerHTML = '<div class="empty">The card list for this set is coming soon.</div>'; return; }
+    if (!rows.length) { box.innerHTML = '<div class="empty">No cards match.</div>'; return; }
+    box.innerHTML = '<div class="wrap"><table><thead><tr><th>No.</th><th>Name</th><th>Rarity</th><th>Stock</th><th>Price</th><th></th></tr></thead><tbody>' +
+      rows.map(function(c){
+        var badge = c[3] === "hit" ? ' <span class="badge">Hit</span>' : c[3] === "playable" ? ' <span class="badge p">Playable</span>' : '';
+        return '<tr><td>' + c[0] + '</td><td class="name">' + esc(c[1]) + badge + '</td><td>' + esc(c[2]) + '</td><td>' + stockHtml(c[4]) + '</td><td>' + priceText(c[5]) + '</td><td>' + orderBtn("Order") + '</td></tr>';
+      }).join("") + '</tbody></table></div>';
+  }
+  document.getElementById("q").oninput = draw;
+  document.getElementById("f").onchange = draw;
+  draw();
+}
+
+function route(){
+  var code = location.hash.replace("#","");
+  if (SETS[code]) setView(code); else home();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", route);
+document.getElementById("fb-top").href = FACEBOOK_URL;
+document.getElementById("yr").textContent = new Date().getFullYear();
+route();
+</script>
+</body>
+</html>

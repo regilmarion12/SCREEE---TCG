@@ -1,0 +1,23 @@
+name: Update prices
+on:
+  schedule:
+    - cron: "0 2 * * 1"   # every Monday. Change to "0 2 * * *" for every day
+  workflow_dispatch:       # lets you run it by hand from the Actions tab
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node update-prices.mjs
+        env:
+          TCG_API_KEY: ${{ secrets.TCG_API_KEY }}
+      - run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add cards.js price-cursor.json
+          git diff --staged --quiet || (git commit -m "Update prices" && git push)
