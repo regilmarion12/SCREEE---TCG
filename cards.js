@@ -3,7 +3,7 @@ var FACEBOOK_URL = "https://www.facebook.com/share/19uRYe4bN8/";
 var SETS = {
   OP01: { price: "", stock: 0, cards: [
     ["OP01-001", "Roronoa Zoro", "L", "playable", 5, "$2.00"],
-    ["OP01-060", "Donquixote Doflamingo", "L", "playable", 3, "₱50"],
+    ["OP01-060", "Donquixote Doflamingo", "L", "playable", 3, "₱48"],
     ["OP01-120", "Shanks", "SEC", "hit", 1, "₱67"]
   ] },
   OP02: { price: "", stock: 0, cards: [] },
